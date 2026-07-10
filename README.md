@@ -2,6 +2,10 @@
 
 PVRA is a PyTorch/PyTorch Lightning research codebase for progressive robotic assembly perception from RGB-D observations. Given a staged assembly scene, PVRA predicts pointwise assembly roles, the current target-object pose, and the assembled target pose. The code accompanies the paper **PVRA: A Pointwise Keypoint Voting Framework for Robotic Assembly**.
 
+<p align="center">
+  <img src="assets/pvra_network.png" alt="PVRA network overview" width="900">
+</p>
+
 This repository is a public reproducibility package. It intentionally does **not** include private datasets, generated preprocessing tensors, training logs, checkpoints, Slurm outputs, submission material, or pretrained weights.
 
 ## What PVRA Does
@@ -157,6 +161,15 @@ The paper reports symmetry-aware metrics on the Nema17 test split. Headline corr
 | PVRA | 280 | 0.893 | 0.745 | 0.790 | 0.757 |
 | CAD-ICP-PCA with annotation masks | 215 | 0.344 | 0.576 | 0.416 | 0.379 |
 | CAD-ICP-PCA with PVRA masks | 227 | 0.286 | 0.521 | 0.420 | 0.337 |
+
+
+### Qualitative Examples
+
+The GIF below shows representative qualitative comparisons for PVRA, FoundationPose, and CAD-ICP-PCA on selected Nema17 test instances. Green boxes denote target-pose estimates and red boxes denote assembled-target estimates.
+
+<p align="center">
+  <img src="assets/qualitative_results.gif" alt="PVRA qualitative results" width="900">
+</p>
 
 ## Disclaimer
 
