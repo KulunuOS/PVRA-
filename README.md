@@ -1,4 +1,4 @@
-# PVRA: Pointwise Keypoint Voting for Robotic Assembly
+# PVRA: A Pointwise Keypoint Voting Framework for Robotic Assembly
 
 <p align="center">
   <img src="assets/qualitative_results.gif" alt="PVRA qualitative results" width="900">
