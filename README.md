@@ -147,7 +147,7 @@ Typical flow:
 python -m eval.evaluate_foundationpose_predictions   --dataset-root /path/to/Nema17_reducer_dataset   --prediction-csv /path/to/foundationpose_predictions.csv   --output-dir outputs/files/evaluation/foundationpose
 ```
 
-## Reported Result Snapshot
+## Results
 
 The paper reports symmetry-aware metrics on the Nema17 test split. Headline corrected values:
 
@@ -171,9 +171,6 @@ The GIF below shows representative qualitative comparisons for PVRA, FoundationP
   <img src="assets/qualitative_results.gif" alt="PVRA qualitative results" width="900">
 </p>
 
-## Disclaimer
-
-This code is released for research and reproducibility. It is provided "as is", without warranty of any kind. The authors and copyright holder are not responsible for unseen faults, deployment failures, unsafe robot behavior, data loss, or other consequences arising from use or modification of this code. Validate all outputs and safety-critical behavior independently before any real-world robotic deployment.
 
 ## License
 
