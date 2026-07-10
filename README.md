@@ -1,14 +1,17 @@
 # PVRA: Pointwise Keypoint Voting for Robotic Assembly
 
-This repository contains the PVRA source code for progressive robotic assembly perception from RGB-D observations. Given a structured assembly scene, PVRA predicts assembly roles through a target-base abstraction, the current target-object pose, and the assembled target pose in 6-DoF. The code accompanies the paper **PVRA: A Pointwise Keypoint Voting Framework for Robotic Assembly**.
+<p align="center">
+  <img src="assets/qualitative_results.gif" alt="PVRA qualitative results" width="900">
+</p>
+
+
+This repository contains the PVRA source code for progressive robotic assembly perception from RGB-D observations. Given a structured assembly scene, PVRA predicts assembly roles through a target-base abstraction, the current target-object pose, and the assembled target pose in 6-DoF. The code accompanies the paper **PVRA: A Pointwise Keypoint Voting Framework for Robotic Assembly**.  The above demonstration compares assembly aware pose prediction among PVRA, FoundationPose, and CAD-ICP-PCA on selected Nema17 test instances. Green boxes denote target-pose estimates and red boxes denote assembled-target estimates
+
+## Workflow
 
 <p align="center">
   <img src="assets/pvra_network.png" alt="PVRA network overview" width="900">
 </p>
-
-
-
-## Workflow
 
 PVRA builds on RGB-D feature fusion and pointwise 3D keypoint voting:
 
@@ -162,15 +165,6 @@ The paper reports symmetry-aware metrics on the Nema17 test split.
 <p align="center">
   <img src="assets/step_sla_threshold_curve.png" alt="Step SLA threshold-accuracy curve" width="760">
 </p>
-
-### Qualitative Examples
-
-The GIF below shows representative qualitative comparisons for PVRA, FoundationPose, and CAD-ICP-PCA on selected Nema17 test instances. Green boxes denote target-pose estimates and red boxes denote assembled-target estimates.
-
-<p align="center">
-  <img src="assets/qualitative_results.gif" alt="PVRA qualitative results" width="900">
-</p>
-
 
 ## License
 
