@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+title: "PVRA: A Pointwise Keypoint Voting Framework for Robotic Assembly"
+message: "If you use PVRA in academic work, please cite the accompanying paper."
+type: software
+authors:
+  - family-names: Samarawickrama
+    given-names: Kulunu
+  - family-names: Pieters
+    given-names: Roel
+repository-code: "https://github.com/KulunuOS/PVRA"
+license: MIT
+version: 1.0.0

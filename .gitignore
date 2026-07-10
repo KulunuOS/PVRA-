@@ -1,0 +1,43 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments and local environment files
+.venv/
+venv/
+env/
+.env
+.env.*
+
+# Local editor state
+.vscode/
+.idea/
+
+# Research data and generated outputs
+datasets/
+outputs/
+lightning_logs/
+slurm_output/
+Submissions/
+checkpoints/
+runs/
+wandb/
+
+# Large model and experiment artifacts
+*.ckpt
+*.pt
+*.pth
+*.onnx
+*.npy
+*.npz
+*.pkl
+
+# Temporary and OS files
+tmp/
+*.tmp
+*.log
+.DS_Store

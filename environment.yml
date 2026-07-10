@@ -1,0 +1,16 @@
+name: pvra
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+  - pytorch3d
+  - defaults
+dependencies:
+  - python=3.8
+  - pytorch=2.4.*
+  - torchvision=0.19.*
+  - torchaudio=2.4.*
+  - pytorch-cuda=12.4
+  - pytorch3d
+  - lightning
+  - pip
