@@ -21,7 +21,7 @@ PVRA builds on RGB-D feature fusion and pointwise 3D keypoint voting:
 ## Layout
 
 ```text
-lib/                    PVRA model, dataloaders, losses, feature extractors
+lib/                    PVRA model, dataloader, losses, feature extractors
 train/                  training entry points and split files
 eval/                   inference, pose recovery, metrics, and baseline evaluation
 tools/                  preprocessing and visualization utilities

@@ -25,7 +25,7 @@ from eval.baseline_cad_icp import _load_model_pcd, _observed_pcd, _register_icp
 from eval.concat_dataset import concat_with_get
 from eval.keypoint_voting import cluster_keypoints_dbscan, voted_keypoints
 from eval.pose import best_fit_transform, homogeneous_from_rt, load_object_keypoints, transform_pose
-from lib.dataloader_v5 import Dataset
+from lib.dataloader import Dataset
 
 
 BASE_COLOR = "#1e88ff"

@@ -10,7 +10,7 @@ import torch
 import torch.nn as nn
 import pytorch_lightning as pl
 from torch.utils.data import DataLoader, random_split
-from lib.dataloader_v2 import Dataset
+from lib.dataloader import Dataset
 from lib.pvnra import PVRA
 from lib.batch_norm_scheduler import BatchNormMomentumScheduler
 from lib.lr_scheduler import LRSchedulerManager
@@ -48,7 +48,7 @@ class SemanticSegmentationModel(pl.LightningModule):
         return self.model(cld_rgb_nrm, rgb, choose)
 
     def training_step(self, batch, batch_idx):
-        labels, cld_rgb_nrm, choose, rgb, asmb_kp_targ_ofst, kp_targ_ofst, RTs = batch
+        labels, cld_rgb_nrm, choose, rgb, asmb_kp_targ_ofst, kp_targ_ofst, RTs, _base_obj_id = batch
         pred_rgbd_seg, pred_okp_of, pred_asmb_okp_of = self(cld_rgb_nrm, rgb, choose)
 
         pred_rgbd_seg = pred_rgbd_seg.view(labels.numel(), -1)
@@ -75,7 +75,7 @@ class SemanticSegmentationModel(pl.LightningModule):
         return loss
 
     def validation_step(self, batch, batch_idx):
-        labels, cld_rgb_nrm, choose, rgb, asmb_kp_targ_ofst, kp_targ_ofst, RTs = batch
+        labels, cld_rgb_nrm, choose, rgb, asmb_kp_targ_ofst, kp_targ_ofst, RTs, _base_obj_id = batch
         pred_rgbd_seg, pred_okp_of,pred_asmb_okp_of  = self(cld_rgb_nrm, rgb, choose)
 
         pred_rgbd_seg = pred_rgbd_seg.view(labels.numel(), -1)

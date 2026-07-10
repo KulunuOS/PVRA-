@@ -16,7 +16,7 @@ import pandas as pd
 import torch
 
 from eval.concat_dataset import concat_with_get
-from lib.dataloader_v5 import Dataset
+from lib.dataloader import Dataset
 
 
 def _safe_load(path: str):

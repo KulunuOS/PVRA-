@@ -18,7 +18,7 @@ from eval.concat_dataset import concat_with_get
 from eval.keypoint_voting import cluster_keypoints_dbscan, voted_keypoints
 from eval.metrics import MetricRecorder, Metrics
 from eval.pose import best_fit_transform, homogeneous_from_rt, load_object_keypoints, transform_pose
-from lib.dataloader_v5 import Dataset
+from lib.dataloader import Dataset
 
 
 def _step_from_stage_name(stage_name: str) -> int:

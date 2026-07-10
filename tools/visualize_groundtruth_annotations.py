@@ -16,7 +16,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from PIL import Image
 
-from lib.dataloader_v5 import Dataset
+from lib.dataloader import Dataset
 from lib.viz_utils import project_p3d
 
 

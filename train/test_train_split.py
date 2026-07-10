@@ -8,7 +8,7 @@ import numpy as np
 import json
 import os
 from torch.utils.data import ConcatDataset, DataLoader,Subset
-from lib.dataloader_v2 import Dataset
+from lib.dataloader import Dataset
 
 root_path = os.environ.get("PVRA_DATASET_ROOT", "datasets/Nema17_reducer_dataset")
 

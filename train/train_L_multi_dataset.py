@@ -17,7 +17,7 @@ import torch
 import torch.nn as nn
 import pytorch_lightning as pl
 from torch.utils.data import DataLoader, random_split
-from lib.dataloader_v5 import Dataset
+from lib.dataloader import Dataset
 from lib.pvnra import PVRA
 from lib.batch_norm_scheduler import BatchNormMomentumScheduler
 from lib.lr_scheduler import LRSchedulerManager

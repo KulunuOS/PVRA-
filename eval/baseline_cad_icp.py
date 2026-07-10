@@ -18,7 +18,7 @@ import torch
 from eval.concat_dataset import concat_with_get
 from eval.metrics import MetricRecorder, Metrics
 from eval.pose import homogeneous_from_rt, transform_pose
-from lib.dataloader_v5 import Dataset
+from lib.dataloader import Dataset
 
 
 def _safe_load(path: str):
