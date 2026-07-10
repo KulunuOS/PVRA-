@@ -149,7 +149,7 @@ python -m eval.evaluate_foundationpose_predictions   --dataset-root /path/to/Nem
 
 ## Results
 
-The paper reports symmetry-aware metrics on the Nema17 test split. Headline corrected values:
+The paper reports symmetry-aware metrics on the Nema17 test split. 
 
 | Method | Samples | Step Acc@0.15d | Target AUC | Assembly AUC | Step SLA-AUC |
 |---|---:|---:|---:|---:|---:|
