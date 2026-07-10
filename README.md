@@ -1,25 +1,24 @@
 # PVRA: Pointwise Keypoint Voting for Robotic Assembly
 
-PVRA is a PyTorch/PyTorch Lightning research codebase for progressive robotic assembly perception from RGB-D observations. Given a staged assembly scene, PVRA predicts pointwise assembly roles, the current target-object pose, and the assembled target pose. The code accompanies the paper **PVRA: A Pointwise Keypoint Voting Framework for Robotic Assembly**.
+This repository contains the PVRA source code for progressive robotic assembly perception from RGB-D observations. Given a structured assembly scene, PVRA predicts assembly roles through a target-base abstraction, the current target-object pose, and the assembled target pose in 6-DoF. The code accompanies the paper **PVRA: A Pointwise Keypoint Voting Framework for Robotic Assembly**.
 
 <p align="center">
   <img src="assets/pvra_network.png" alt="PVRA network overview" width="900">
 </p>
 
-This repository is a public reproducibility package. It intentionally does **not** include private datasets, generated preprocessing tensors, training logs, checkpoints, Slurm outputs, submission material, or pretrained weights.
 
-## What PVRA Does
 
-PVRA builds on the RGB-D feature fusion and pointwise voting ideas used in PVN3D-style 6D pose estimation, but adapts the task to progressive assembly:
+## Workflow
+
+PVRA builds on RGB-D feature fusion and pointwise 3D keypoint voting:
 
 - semantic role segmentation: `background/context`, `current target`, and `current base`,
 - keypoint offset voting for the current target pose,
 - assembly keypoint offset voting for the target pose after assembly,
 - evaluation with symmetry-aware MSSD, threshold accuracies, and Step SLA-AUC.
 
-The model is intended for research use. It predicts perception outputs for downstream robotic manipulation; it is not a complete robot controller.
 
-## Repository Layout
+## Layout
 
 ```text
 lib/                    PVRA model, dataloaders, losses, feature extractors
@@ -27,15 +26,15 @@ train/                  training entry points and split files
 eval/                   inference, pose recovery, metrics, and baseline evaluation
 tools/                  preprocessing and visualization utilities
 foundationpose/         helper scripts for running FoundationPose externally
-train_pvra*.sh          sanitized Slurm examples
-test_pvra*.sh           sanitized Slurm smoke-test examples
+train_pvra*.sh          Slurm examples
+test_pvra*.sh           Slurm smoke-test examples
 environment.yml         Conda environment specification
 requirements.txt        optional pip dependencies
 ```
 
-## Dataset Contract
+## Assembly Dataset
 
-The dataset is external. The expected root layout follows staged assembly folders:
+The method is evaluated on the external [6DAPose](https://zenodo.org/records/10117869) dataset. Download the dataset before training and arrange it using the staged layout below:
 
 ```text
 Nema17_reducer_dataset/
@@ -57,8 +56,6 @@ Nema17_reducer_dataset/
   stage_3/
   stage_4/
 ```
-
-The active public training path expects the regenerated `mixture` preprocessing variant by default. The canonical split files used by the reported experiment are included under `train/`.
 
 ## Environment
 
@@ -106,7 +103,7 @@ Local single-node command template:
 python -m train.train_L_multi_dataset   --dataset-root /path/to/Nema17_reducer_dataset   --gpus=1 --nodes=1 --bs=4 --epochs=100 --lr=1e-4   --weight-decay=1e-4 --gradient-clip-val=1.0   --scheduler_mode=step --bn_mode=None --train_step_size=700 --gamma=0.8   --sample-variant=mixture --min-role-points=50 --num-classes=3   --run-name=pvra_mixture_public   --run-dir=outputs/training_runs/pvra_mixture_public
 ```
 
-Sanitized Slurm examples are provided in `train_pvra2.sh` and `test_pvra2.sh`. Replace placeholder account, project, scratch, and environment paths before use.
+Slurm examples are provided in `train_pvra.sh` and `test_pvra.sh`. Replace the placeholder account, partition, GPU type, environment path, and dataset path before use.
 
 ## PVRA Inference And Evaluation
 
@@ -162,6 +159,9 @@ The paper reports symmetry-aware metrics on the Nema17 test split. Headline corr
 | CAD-ICP-PCA with annotation masks | 215 | 0.344 | 0.576 | 0.416 | 0.379 |
 | CAD-ICP-PCA with PVRA masks | 227 | 0.286 | 0.521 | 0.420 | 0.337 |
 
+<p align="center">
+  <img src="assets/step_sla_threshold_curve.png" alt="Step SLA threshold-accuracy curve" width="760">
+</p>
 
 ### Qualitative Examples
 

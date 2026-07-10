@@ -1,9 +1,9 @@
 #!/bin/bash
-# Purpose: Submit a sanitized one-epoch PVRA Slurm smoke test.
+# Purpose: Submit a one-epoch PVRA Slurm smoke test.
 # Author: @kulunu_samaarwickrama
 # Copyright (c) 2026 @kulunu_samaarwickrama
 
-#SBATCH --job-name=pvra_smoke_legacy
+#SBATCH --job-name=pvra_smoke
 #SBATCH --account=<SLURM_ACCOUNT>
 #SBATCH --partition=<GPU_TEST_PARTITION>
 #SBATCH --gres=gpu:<GPU_TYPE>:1
@@ -12,7 +12,7 @@
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=32G
 #SBATCH --time=00:15:00
-#SBATCH --output=slurm_output/pvra_smoke_legacy_%j.out
+#SBATCH --output=slurm_output/pvra_smoke_%j.out
 #SBATCH --mail-user=<EMAIL_OR_REMOVE>
 #SBATCH --mail-type=NONE
 
@@ -28,4 +28,4 @@ module load gcc cuda || true
 
 PY="${PVRA_PYTHON:-python}"
 
-srun --export=ALL "$PY" -m train.train_L_multi_dataset   --dataset-root="$PVRA_DATASET_ROOT"   --gpus=1 --nodes=1 --bs=1 --epochs=1 --lr=1e-4   --num-workers=0 --num-sanity-val-steps=0   --limit-train-batches=1 --limit-val-batches=1   --scheduler_mode=step --bn_mode=None --train_step_size=90 --gamma=0.25   --sample-variant=mixture --min-role-points=50 --num-classes=3   --run-name=pvra_smoke_legacy   --run-dir=outputs/training_runs/pvra_smoke_legacy
+srun --export=ALL "$PY" -m train.train_L_multi_dataset   --dataset-root="$PVRA_DATASET_ROOT"   --gpus=1 --nodes=1 --bs=1 --epochs=1 --lr=1e-4   --num-workers=0 --num-sanity-val-steps=0   --limit-train-batches=1 --limit-val-batches=1   --scheduler_mode=step --bn_mode=None --train_step_size=90 --gamma=0.25   --sample-variant=mixture --min-role-points=50 --num-classes=3   --run-name=pvra_smoke   --run-dir=outputs/training_runs/pvra_smoke
