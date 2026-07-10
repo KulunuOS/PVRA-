@@ -4,8 +4,9 @@
   <img src="assets/qualitative_results.gif" alt="PVRA qualitative results" width="900">
 </p>
 
-
+<p align="center">
 This repository contains the PVRA source code for progressive robotic assembly perception from RGB-D observations. Given a structured assembly scene, PVRA predicts assembly roles through a target-base abstraction, the current target-object pose, and the assembled target pose in 6-DoF. The code accompanies the paper **PVRA: A Pointwise Keypoint Voting Framework for Robotic Assembly**.  The above demonstration compares assembly aware pose prediction among PVRA, FoundationPose, and CAD-ICP-PCA on selected Nema17 test instances. Green boxes denote target-pose estimates and red boxes denote assembled-target estimates
+</p>
 
 ## Workflow
 
