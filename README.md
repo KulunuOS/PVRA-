@@ -8,6 +8,9 @@
 This repository contains the PVRA source code for progressive robotic assembly perception from RGB-D observations. Given a structured assembly scene, PVRA predicts assembly roles through a target-base abstraction, the current target-object pose, and the assembled target pose in 6-DoF. The code accompanies the paper **PVRA: A Pointwise Keypoint Voting Framework for Robotic Assembly**.  The above demonstration compares assembly aware pose prediction among PVRA, FoundationPose, and CAD-ICP-PCA on selected Nema17 test instances. Green boxes denote target-pose estimates and red boxes denote assembled-target estimates
 </p>
 
+> **Paper:** [PVRA: A Pointwise Key-point Voting Framework for Robotic Assembly](https://arxiv.org/abs/2608.19968)<br>
+> **Accepted for presentation at the European Conference on Robotics (ECoR) 2026.**
+
 ## Workflow
 
 <p align="center">
@@ -164,8 +167,12 @@ The paper reports symmetry-aware metrics on the Nema17 test split.
 | CAD-ICP-PCA with PVRA masks | 227 | 0.286 | 0.521 | 0.420 | 0.337 |
 
 <p align="center">
-  <img src="assets/step_sla_threshold_curve.png" alt="Step SLA threshold-accuracy curve" width="760">
+  <img src="assets/step_sla_threshold_curve.png" alt="Step SLA threshold-accuracy curve" width="640">
 </p>
+
+## Acknowledgements
+
+Project funding was received from the Helsinki Institute of Physics’ Technology Programme (project ROBOT) and the Research Council of Finland under Grant No. 369003 (PERFORM). The authors wish to acknowledge CSC – IT Center for Science, Finland, for computational resources.
 
 ## License
 
